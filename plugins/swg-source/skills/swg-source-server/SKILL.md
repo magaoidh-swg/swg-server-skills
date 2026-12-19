@@ -1,6 +1,6 @@
 ---
 name: swg-source-server
-description: How the SWG-Source (NGE) game server works - the cluster's processes and zones, Java triggers and message delivery, object persistence, objvars versus script variables, datatables (.tab to .iff, CRLF), string ids and which channels take free text, natives that are stubs or stop the process, the console and runScript, compiling one script to check it, the planetary map and the axes (x east, z north), quests, named money accounts, the countdown bar, theaters, weather, /report, factions on leave, what a placed object does, the customer service and god mode logs (turning them on, their lines), and what the game database holds, and how to make a resource type end or a player structure exist on a test server. Use before reading or writing SWG-Source scripts or datatables, when planning a feature for an SWG-Source server, and when a claim about the game needs a file and line.
+description: Trace SWG-Source (NGE) cluster startup, scene readiness, character login, C++ and Java native bindings or JNI failures, script triggers and message delivery, console runScript, persistence, objvars, datatables and string IDs. Use for server gameplay changes, source lookup and troubleshooting. For Ant targets and their side effects see swg-source-build.
 ---
 
 # The SWG-Source engine
@@ -24,22 +24,19 @@ function named beside them.
 
 ## Facts
 
-**Processes and zones.** A cluster is a central server, a planet server and one or more game
-servers for each zone, and login, chat, connection and database processes. `game enumerate` on
-the console lists the game servers that run. Every zone in the configuration starts at boot; one
-that is not running is started when a character travels there:
-[which planets run](references/which-planets-run.md). A zone that
-was started again is listed under a number it never had:
-[a zone's restart is told by its process number](references/a-zones-restart-is-a-new-process-number.md).
+**Processes and zones.** Use [cluster startup and readiness](references/cluster-startup.md)
+to distinguish configured commands, running services, cluster readiness and scene coverage.
+Use [which planets run](references/which-planets-run.md) for dynamic starts and
+[how a restart changes the process number](references/a-zones-restart-is-a-new-process-number.md)
+before targeting a game process. For login failures, follow the
+[character selection and scene-ready handoff](references/login-handoff.md).
 
 **Scripts and triggers.** A script is a Java class under `script/` that extends
-`script.base_script`. Scripts are attached to objects (by a template, by a table row, or by
-`attachScript`). A trigger (`OnAttach`, `OnObjectMenuSelect`, `OnLogin`, …) or a message
-(`messageTo(object, "handlerName", params, delay, guaranteed)`) invokes handlers on the object's
-scripts. [A script attached last runs first](references/script-attached-last-runs-first.md), and
-the first that does not answer `SCRIPT_CONTINUE` ends the trigger. A zero-delay message to self
-can run inline. The remote path can queue, forward or discard a message even when the native
-returns true. See [what a message return proves](references/message-delivery.md).
+`script.base_script`. Scripts are attached to objects by templates, table rows or code.
+`OnAttach` can target one script. Ordinary triggers and named messages visit eligible
+scripts in attachment order, newest first, until a handler returns a non-continue result.
+Check [who receives the trigger and who uses the return](references/script-attached-last-runs-first.md)
+and [what a message return proves](references/message-delivery.md).
 
 **State on an object.**
 [Objvars are saved, script variables are memory](references/script-variables-and-objvars.md).
@@ -53,10 +50,11 @@ changed table needs a build.
 its own files. [A server cannot add one](references/client-strings-are-string-ids.md): free text
 goes through a window, chat, mail, a name, or a string that takes a parameter.
 
-**Natives.** `script/base_class.java` (about 27,000 lines) declares every native a script can
-call. [A native can be a stub](references/natives-that-are-stubs.md), and
-[bad input can stop the process](references/bad-input-stops-the-process.md). What a point on the
-ground is like: [a valid point can be inside a wall](references/a-valid-point-can-be-inside-a-wall.md).
+**Natives.** Start with `script/base_class.java` for the Java declaration, then
+[check active JNI registration and the native body](references/natives-that-are-stubs.md).
+A registered method can be a stub, and
+[some native inputs can stop the process](references/bad-input-stops-the-process.md).
+For location checks see [a valid point can be inside a wall](references/a-valid-point-can-be-inside-a-wall.md).
 Whether something sees it: [line of sight to a point is cached by its x](references/line-of-sight-to-a-point-is-cached.md).
 
 **The console.** `game any runScript <script> <method> <text>` calls
@@ -113,16 +111,23 @@ javac -encoding utf8 -Xlint:-options -implicit:none \
   -classpath data/$G -sourcepath dsrc/$G -d /tmp/check dsrc/$G/script/<path>/<file>.java
 ```
 
-swg-main's Docker image builds with OpenJDK 11 (`docker/Dockerfile`, line 35). A clean compile
-says the names and types are right, not that the script works: that needs the game.
+swg-main's Docker image builds with OpenJDK 11 (`docker/Dockerfile`, line 35). A clean
+compile checks Java names and types against those classes. It cannot check native
+registration in the deployed JVM, invocation or game behavior. For a full server build
+or generated assets see `swg-source-build`.
 
 ## Looking something up
 
 1. **How does the game itself do it?** Find the game's own script that does it (a GM command in
    `script/gm/cmd.java`, a terminal's script, the QA tools) and the library call it makes
    (`script/library/*.java`). Reuse that call.
-2. **What does the native take?** Its declaration in `script/base_class.java`.
-3. **What does it really do?** Its name in a `JF("name", …)` table in a `ScriptMethods*.cpp` in
-   src, then the function. Do this for every native a design rests on.
+2. **What does the native take?** Follow the wrapper to its declaration in
+   `script/base_class.java`. Check the parameter and return descriptor against the class
+   used by the deployment.
+3. **What is registered and what does it do?** At the corresponding native revision, find
+   the name in a `JF("name", …)` table. Confirm the row is active, the descriptor matches,
+   and the install path passes the row to JNI. Read the bound function body. See
+   [the worked JNI examples](references/natives-that-are-stubs.md) for absent rows, mismatches
+   and stubs.
 4. **Write down what you found** as a note, with the file and line, and mark what you did not
    confirm as *unverified*.
