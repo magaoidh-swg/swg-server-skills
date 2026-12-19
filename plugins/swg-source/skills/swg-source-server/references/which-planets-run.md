@@ -1,5 +1,8 @@
 # Which planets run
 
+For the process arguments, include order and indexed `startPlanet` reads, see
+[effective server configuration](effective-config.md).
+
 **The fact.** An SWG-Source cluster is several processes: a central server, a planet server and
 one or more game servers for each zone, and others (login, connection, chat, database). At boot the
 central server starts a planet server for every scene in its `startPlanet=` list, and each planet

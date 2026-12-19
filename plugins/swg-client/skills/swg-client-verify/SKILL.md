@@ -1,6 +1,6 @@
 ---
 name: swg-client-verify
-description: Verify deployed work on a Star Wars Galaxies private server where it runs - in game with a test client, in a web page with a headless browser, or in the server's logs read only - and attach the evidence to the issue before closing it. Images go to an orphan `evidence` branch of the same GitHub repository (GitHub has no API to upload an image into a comment), with a privacy check before anything reaches a public repository (no real player's name, account, host name, address or key; crop or blur), a closing-comment template, and the rule that what could not be verified is said and the issue stays open. Includes PowerShell and Node scripts. Use before closing an issue about server work, and whenever asked to prove that something works on the live server.
+description: Use for verifying deployed SWG work and attaching evidence to the issue. A read-only server log, database read-back or web check suffices when it demonstrates the result. Use swg-client-drive when a check requires Windows client input or a screenshot. Review and redact images before publishing.
 ---
 
 # Verifying deployed work, with evidence on the issue
@@ -58,8 +58,8 @@ each as PASS (the reply line quoted, the picture's name), FAIL (what came instea
   run only commands that print (`tail`, `cat`, `docker logs`); the script refuses sources whose
   words change things, as a guard against mistakes, not as a sandbox.
 
-The proof that something happened is a server-side record (an event log line, a database row
-read back, the service's page); a screenshot shows that a player would see it. Attach both.
+A server-side record can establish a change in server state. Use a screenshot when player-visible
+behavior is part of the check. Attach the evidence that establishes each result.
 
 ## 3. Prepare the pictures
 
@@ -75,6 +75,8 @@ Open the result again and check it. The privacy check, item by item:
 [references/privacy-check.md](references/privacy-check.md).
 
 ## 4. Attach them to the issue
+
+If execution policy blocks the publisher in Windows PowerShell, run `pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/publish-evidence.ps1 …` with the same arguments.
 
 ```powershell
 publish-evidence.ps1 -Repo your-org/your-repo -Issue 12 -Path a.jpg            # private repository

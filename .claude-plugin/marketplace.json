@@ -14,7 +14,7 @@
     {
       "name": "swg-source",
       "source": "./plugins/swg-source",
-      "description": "SWG-Source (NGE): processes and zones, Java scripts and triggers, objvars, datatables, string ids, natives, the console, and the game database."
+      "description": "Use for SWG-Source (NGE) server builds, console and gameplay troubleshooting, stock Win32 and patched x64 client compilation, x64 packaging and client runtime diagnosis."
     },
     {
       "name": "swg-client",
