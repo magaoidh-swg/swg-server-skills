@@ -145,4 +145,6 @@ refuse mouse input when the point is not the game's, and keys when the game does
 
 - `swg-client-verify`: verifying deployed work where it runs and attaching the evidence to an
   issue (headless browser, read-only server logs, image redaction, the closing comment).
-- `swg-source-server`, `core3-server`: the server side of what you are checking.
+- `swg-source-server`: the **From character selection to a ready game object** reference traces
+  SWG-Source account validation, avatar selection, game process assignment and the login trigger.
+- `core3-server`: the server side of Core3 verification.

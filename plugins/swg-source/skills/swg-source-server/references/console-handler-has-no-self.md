@@ -32,5 +32,6 @@ delay.
 - Work about a player is handed to a script attached to that player: the handler sends the
   message, and the player's script does the work on the player's own game server.
 - To spawn creatures with no player, place an object and let that object's script spawn them.
-- `any` in the console line means any game server. Work about a place goes to the process that
-  runs the planet (`game <pid> runScript …`, the pid from `game enumerate`).
+- Use [console request framing and routing](console-runscript.md) to choose a game process,
+  check object authority and interpret the reply. A scene selector chooses a game process,
+  and one scene can have several.
