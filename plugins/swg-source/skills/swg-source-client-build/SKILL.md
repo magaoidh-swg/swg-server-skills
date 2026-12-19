@@ -1,6 +1,6 @@
 ---
 name: swg-source-client-build
-description: Build the 64-bit SWG-Source (NGE) game client from SWG-Source/client-tools at commit 949451032 plus the public 64-bit patch, judge the link by the new output files rather than the exit code, package those binaries against an existing client folder, and mount the stock game archives plus SWG Source's swgsource_3.0.tre above them. Use when an agent must compile that client or a built client is missing the SWG Source patch archive. Not for driving a running client, and not for the 32-bit client-tools tree.
+description: Use when compiling or packaging the patched SWG-Source (NGE) 64-bit client, checking fresh link outputs or mounting its swgsource_3.0.tre patch archive. Use swg-source-client-build-stock for the stock Win32 client and swg-source-client-runtime for effective settings and asset lookup.
 ---
 
 # Building the 64-bit SWG-Source client
@@ -16,9 +16,8 @@ server with the data that server expects:
   archive. It is not in a stock game folder. In a non-debug build a missing search
   tree does not stop the process.
 
-Driving a running client is the `swg-client` skills. Server builds are out of scope.
-Nothing here is one machine's path, host or account: example folders are under
-`C:\Games\`.
+Use `swg-source-client-build-stock` for stock Win32 compilation and `swg-client-drive`
+for Windows client input.
 
 Details and the line citations: [where the source comes from](references/where-the-source-comes-from.md),
 [the build keeps going](references/the-build-keeps-going.md),

@@ -1,5 +1,8 @@
 # The customer service and god mode logs are off until a log target is set
 
+To trace which config the LogServer and other processes read, see
+[effective server configuration](effective-config.md).
+
 **The fact.** The game writes what administrators do, trades and credits on the log channel
 `CustomerService`, and god mode on and off on `GodMode`. As the configs ship, every `logTarget` of
 `[SharedLog]` is commented out, so none of it lands anywhere. Three lines appended to

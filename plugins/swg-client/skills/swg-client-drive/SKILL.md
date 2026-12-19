@@ -1,6 +1,6 @@
 ---
 name: swg-client-drive
-description: Drive a Star Wars Galaxies game client on Windows from a coding agent, without a computer-use model - bring the window to the front, send ordinary keyboard and mouse events, capture the window to an image and read it; start the client and wait for the SERVER's record that the test character is in the world, type chat and slash commands, move the camera, take cropped and blurred screenshots, and log out cleanly with evidence from a configured game-side record. Includes PowerShell scripts with a settings file, and what this method is and is not accurate enough for (combat, movement and timing are not). Use when an agent must check something in game on an SWG-Source (NGE) or SWGEmu Core3 (Pre-CU) server, take in-game evidence, or check what a logout record proves before a server restart.
+description: Use when a check requires operating the Star Wars Galaxies Windows client on SWG-Source (NGE) or Core3 (Pre-CU). Start a test client, verify game-side login and logout records, type chat commands, operate the camera or capture a screenshot. Use swg-client-verify to choose and publish evidence, including checks that only need a log or database read.
 ---
 
 # Driving a game client from an agent

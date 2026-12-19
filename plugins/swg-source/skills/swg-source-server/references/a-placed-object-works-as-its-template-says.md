@@ -1,5 +1,8 @@
 # A placed object works as its template says
 
+For inherited scripts, shared visuals and generated template records, follow the
+[bank terminal template](object-templates.md).
+
 **The fact.** `createObject(template, location)` gives the new object every script its server
 template lists, and each script's `OnAttach` runs as it is attached. A bank, bazaar or
 mission terminal placed this way is a working terminal for anyone who reaches it, until it is

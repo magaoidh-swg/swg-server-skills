@@ -8,7 +8,7 @@ every server:
 | Plugin | For | What it knows |
 |---|---|---|
 | [`core3`](plugins/core3/) | [SWGEmu Core3](https://github.com/swgemu/Core3) (Pre-CU), C++ and Lua | Lua and engine pitfalls, where each gameplay rate and switch lives, the server console |
-| [`swg-source`](plugins/swg-source/) | [SWG-Source](https://github.com/SWG-Source) (NGE), C++ and Java | Processes and zones, scripts and triggers, objvars, datatables, string ids, natives, the console, the game database, server build targets, and building the 64-bit client from source with the patch archive it needs |
+| [`swg-source`](plugins/swg-source/) | [SWG-Source](https://github.com/SWG-Source) (NGE), C++ and Java | Server builds and troubleshooting, the console, script and data behavior, stock Win32 and patched x64 client compilation, x64 packaging and client runtime diagnosis |
 | [`swg-client`](plugins/swg-client/) | Either engine, with a game client on Windows | Driving a game client from an agent (start, chat, camera, screenshots, a clean logout confirmed by the server), what that can and cannot prove, and verifying deployed work with evidence on the issue. Carries PowerShell and Node scripts |
 
 Every fact names the file and line in the engine's public source that it comes from, or says how
@@ -33,12 +33,14 @@ the evidence. For corrections and new shared guidance, see [Contributing](CONTRI
 | Write or debug Core3 screenplays, conversations, Lua bindings or login hooks | [`core3-lua`](plugins/core3/skills/core3-lua/SKILL.md) |
 | Build, start or troubleshoot a Core3 test server, run console commands or find logs | [`core3-server`](plugins/core3/skills/core3-server/SKILL.md) |
 | Change Core3 rates, loot or gameplay switches | [`core3-tuning`](plugins/core3/skills/core3-tuning/SKILL.md) |
-| Trace SWG-Source Java triggers, JNI bindings, console requests, startup, scenes or character login | [`swg-source-server`](plugins/swg-source/skills/swg-source-server/SKILL.md) |
+| Troubleshoot SWG-Source console queries, effective config, startup, tells and mail, or trace Java triggers, JNI, templates, datatables and string IDs | [`swg-source-server`](plugins/swg-source/skills/swg-source-server/SKILL.md) |
 | Build SWG-Source server C++, chat, Java or compiled data, and inspect Ant update and restart side effects | [`swg-source-build`](plugins/swg-source/skills/swg-source-build/SKILL.md) |
 | Choose authored, saved or live data for an SWG-Source integration and verify asynchronous mutations | [`swg-source-integration`](plugins/swg-source/skills/swg-source-integration/SKILL.md) |
-| Compile or package the SWG-Source 64-bit client or mount its patch archive | [`swg-source-client-build`](plugins/swg-source/skills/swg-source-client-build/SKILL.md) |
+| Compile or package the patched SWG-Source x64 client and mount its patch archive | [`swg-source-client-build`](plugins/swg-source/skills/swg-source-client-build/SKILL.md) |
+| Build stock SWG-Source client-tools for Win32 or diagnose its graphics DLL startup | [`swg-source-client-build-stock`](plugins/swg-source/skills/swg-source-client-build-stock/SKILL.md) |
+| Trace effective SWG-Source client settings, a missing or shadowed asset, a UI binding or a localized option label | [`swg-source-client-runtime`](plugins/swg-source/skills/swg-source-client-runtime/SKILL.md) |
 | Start a test character, send chat, capture the client or confirm logout on either engine | [`swg-client-drive`](plugins/swg-client/skills/swg-client-drive/SKILL.md) |
-| Choose verification evidence, read logs or attach reviewed screenshots on either engine | [`swg-client-verify`](plugins/swg-client/skills/swg-client-verify/SKILL.md) |
+| Choose verification evidence, check a deployed result through logs or a database read, or publish reviewed screenshots | [`swg-client-verify`](plugins/swg-client/skills/swg-client-verify/SKILL.md) |
 
 ## Install
 

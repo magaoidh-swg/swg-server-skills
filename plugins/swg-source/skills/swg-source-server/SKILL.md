@@ -1,6 +1,6 @@
 ---
 name: swg-source-server
-description: Trace SWG-Source (NGE) cluster startup, scene readiness, character login, C++ and Java native bindings or JNI failures, script triggers and message delivery, console runScript, persistence, objvars, datatables and string IDs. Use for server gameplay changes, source lookup and troubleshooting. For Ant targets and their side effects see swg-source-build.
+description: Use for SWG-Source (NGE) server console queries, runScript and configuration troubleshooting, or to trace scene startup, character login, tells, mail, Station API chat, Java triggers, JNI, object templates, datatables and string IDs. For server Ant targets use swg-source-build. For external interface design use swg-source-integration.
 ---
 
 # The SWG-Source engine
@@ -29,7 +29,9 @@ to distinguish configured commands, running services, cluster readiness and scen
 Use [which planets run](references/which-planets-run.md) for dynamic starts and
 [how a restart changes the process number](references/a-zones-restart-is-a-new-process-number.md)
 before targeting a game process. For login failures, follow the
-[character selection and scene-ready handoff](references/login-handoff.md).
+[character selection and scene-ready handoff](references/login-handoff.md). For effective settings,
+follow [server config includes and consumers](references/effective-config.md). For tells, mail and
+Station API avatar activity, use [chat and login routing](references/chat-and-station.md).
 
 **Scripts and triggers.** A script is a Java class under `script/` that extends
 `script.base_script`. Scripts are attached to objects by templates, table rows or code.
@@ -41,14 +43,12 @@ and [what a message return proves](references/message-delivery.md).
 **State on an object.**
 [Objvars are saved, script variables are memory](references/script-variables-and-objvars.md).
 
-**Datatables.** A `.tab` file is tab-separated text: column names, then types and defaults, then
-rows. The build compiles it to an `.iff`, which is what the server loads (`dataTableOpen`,
-`dataTableGetString`, …). [Most have Windows line endings](references/tables-have-crlf.md). A
-changed table needs a build.
+**Datatables.** The build compiles ordinary `.tab` files to `.iff`.
+[Table source, CRC exclusions and cached lookups](references/tables-have-crlf.md) explains
+what to check when a process still sees an old or missing value.
 
-**Strings.** Most text the client shows is a string id (`@table:key`) that the client looks up in
-its own files. [A server cannot add one](references/client-strings-are-string-ids.md): free text
-goes through a window, chat, mail, a name, or a string that takes a parameter.
+**Strings.** The client resolves string IDs (`@table:key`) against its own localization data.
+[Trace lookup, locale fallback and free-text channels](references/client-strings-are-string-ids.md).
 
 **Natives.** Start with `script/base_class.java` for the Java declaration, then
 [check active JNI registration and the native body](references/natives-that-are-stubs.md).
@@ -69,7 +69,8 @@ process. [How the text is passed, and what silence means](references/console-run
 [An engine theater's master is made at height zero](references/a-theater-is-made-at-height-zero.md):
 measure heights before you use one.
 [A placed object works as its template says](references/a-placed-object-works-as-its-template-says.md),
-terminals and the character builder included.
+terminals and the character builder included. Follow the [bank terminal template](references/object-templates.md)
+for its inherited scripts, appearance and the generated records a new template needs.
 [A shipped quest's follow-on hangs on its tasks](references/quest-follow-on-hangs-on-tasks.md).
 [A quest signal wakes every step that listens for it](references/a-quest-signal-wakes-every-listener.md).
 [Credits come from named accounts](references/credits-come-from-named-accounts.md).
