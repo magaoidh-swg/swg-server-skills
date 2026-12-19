@@ -24,6 +24,16 @@ If the change is merged but not deployed, stop: the issue stays open.
 
 ## 2. See it working where it runs
 
+**The cheapest proof that shows the change.** First with no client: drive it through the
+server's own tools and read the result back from the server (a log line, a database row, the
+service's page). Then a client that only stands there, placed server-side, when the server needs
+someone online or a player must see it. Never a play-through: what needs one is not verified.
+
+**Batch the client work.** Several changes that each need a client go into one written checklist,
+run in one session: lettered checks, each with the call and the reply or sight it expects. Report
+each as PASS (the reply line quoted, the picture's name), FAIL (what came instead) or NOT RUN
+(why), never rounded up.
+
 - **In game.** The `swg-client-drive` skill: start the test client and wait for the server's
   login record, do the thing, take a shot after each step and look at it, log out cleanly.
   Never a real player's character; one agent at a time; nothing that changes the game beyond

@@ -16,6 +16,10 @@ Look for, and blur or crop away:
   with the machine's name.
 - **Keys and secrets**: tokens in a URL or a settings page, API keys, a password field that is
   not masked.
+- **Admin pages of a server's web application**, which carry these at the edges: a setup page that
+  lists the allowed addresses and the requester's own, a settings page with a key's last
+  characters, an audit page with account labels. A full-page shot catches all of them; crop to
+  the part that proves the point.
 - **Paths on one machine** in a log or an error that name a person's user folder.
 - **The server owner's character**, and anyone who did not agree to be shown.
 
