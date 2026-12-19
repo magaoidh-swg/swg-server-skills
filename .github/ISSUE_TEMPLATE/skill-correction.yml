@@ -1,0 +1,33 @@
+name: Skill correction or gap
+description: Report a portable instruction that is wrong or missing.
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Skill, installed version and source revision
+      description: Include the canonical file and the current revision you compared.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Task, expected result, observed result and consequence
+      description: Include reproducible steps and a public source citation or sanitized evidence. Mark uncertainty explicitly.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested wording and verification
+      description: Describe the proposed correction or missing procedure, relevant checks and a regression case for a repeatable failure.
+    validations:
+      required: true
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before posting
+      options:
+        - label: I checked open and closed issues and compared the installed copy with the canonical source.
+          required: true
+        - label: I ran the local privacy preflight on the title and body and reviewed the draft and attachments for private details.
+          required: true

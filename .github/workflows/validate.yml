@@ -18,8 +18,11 @@ jobs:
         with:
           node-version: 24
 
-      - name: Skills front matter, manifests, links
+      - name: Skills front matter, manifests, task index, links and privacy
         run: node scripts/validate.mjs
+
+      - name: Validator regression tests
+        run: node --test scripts/*.test.mjs
 
       - name: Scripts parse and lint (PowerShell parser, PSScriptAnalyzer, node --check)
         shell: pwsh
