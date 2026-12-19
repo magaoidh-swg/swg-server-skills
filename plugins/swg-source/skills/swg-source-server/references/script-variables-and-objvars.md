@@ -29,6 +29,7 @@ authoritative copy and its proxies), so a script on another game server sees the
 **What it means.**
 
 - State that must outlast a restart goes in an objvar on a persisted object, or outside the game.
+  See [object persistence](object-persistence.md) for the save boundary and database read-back.
 - An object created and not persisted keeps its objvars only as long as it exists.
 - An objvar on a player is saved with the player and travels with them; use a prefix of your own
   so yours can be told from the game's.
