@@ -26,6 +26,18 @@ because that is a new login on another game server.
 - The trigger runs on the game server that holds the character, so the file must be one that
   every game server process appends to (a shared log directory), or one per process that you
   read together.
+- A record written by a script attached to the character stops when that script is detached (a
+  cleanup that removes your own scripts from a character): seen, `/logout` then wrote no line until
+  the next login and the logout script timed out. Confirm such a logout from the stock record below.
+
+## The CustomerService log (stock, logout by name)
+
+`ServerObject::handleDisconnect` (SWG-Source/src
+`engine/server/library/serverGame/src/shared/object/ServerObject.cpp`, near line 6856) logs the
+channel `CustomerService` with `Logout:|<character's full name>|…` when a character leaves. The
+file target is commented out by default: enable it in `logServerTargets.cfg` (SWG-Source/configs,
+`logTarget=file:logs/customerService.log{c-!CustomerService}`). Seen on an SWG-Source server: the
+line `CustomerService:Logout:|<Full Name>|…` about 35 s after `/logout`.
 
 ## The chat server's log (stock, login only by name)
 
