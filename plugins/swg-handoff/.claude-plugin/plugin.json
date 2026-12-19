@@ -1,0 +1,20 @@
+{
+  "name": "swg-handoff",
+  "version": "0.1.0",
+  "description": "Triage SWG server and client work, write a self-contained brief to delegate it, and write the hand-back report a lead or a replacement can check and resume from. Templates and examples, independent of provider, model and team policy.",
+  "author": {
+    "name": "magaoidh-swg",
+    "url": "https://github.com/magaoidh-swg"
+  },
+  "homepage": "https://github.com/magaoidh-swg/swg-agent-skills",
+  "repository": "https://github.com/magaoidh-swg/swg-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "swg",
+    "star-wars-galaxies",
+    "triage",
+    "delegation",
+    "handoff",
+    "review"
+  ]
+}

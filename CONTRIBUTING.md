@@ -21,7 +21,8 @@
    in the product guide and deployment details in a private deployment repository.
 4. Run the [preflight](#privacy-preflight) before posting or pushing. The maintainer or
    authorized agent verifies the claim, reviews the [PR checklist](.github/PULL_REQUEST_TEMPLATE.md)
-   and merges after required checks pass. Record the merged commit and, once published, the
+   and merges after required checks pass. The change raises the plugin's version in both manifests
+   ([versions](docs/releasing.md#plugin-versions)). Record the merged commit and, once published, the
    release tag and plugin version on the issue or PR. The consumer maintainer updates the pin,
    refreshes via the normal installer and records the resolved commit and the check they repeated.
 
@@ -45,6 +46,7 @@ notes or other publication files the same way. Run the staged check after adding
 node scripts/privacy.mjs --files <draft-title-file> <draft-body-file>
 node scripts/privacy.mjs --staged
 node scripts/validate.mjs
+node scripts/release.mjs check-bump
 node --test scripts/*.test.mjs
 ```
 

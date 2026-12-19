@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # release tags, for the version-bump check
 
       - uses: actions/setup-node@v4
         with:
@@ -21,8 +23,8 @@ jobs:
       - name: Skills front matter, manifests, task index, links and privacy
         run: node scripts/validate.mjs
 
-      - name: Validator regression tests
-        run: node --test scripts/*.test.mjs
+      - name: Changed plugins raise their version against the last release
+        run: node scripts/release.mjs check-bump
 
       - name: Scripts parse and lint (PowerShell parser, PSScriptAnalyzer, node --check)
         shell: pwsh
@@ -43,3 +45,48 @@ jobs:
           else
             echo "no skills yet"
           fi
+
+  tests:
+    name: tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Validator, release and installer tests
+        run: node --test scripts/*.test.mjs
+
+      - name: Install this commit's skills from bash, then check
+        shell: bash
+        run: |
+          set -euo pipefail
+          lock="$RUNNER_TEMP/lock bash.json"
+          target="$RUNNER_TEMP/target from bash"
+          mkdir -p "$target"
+          node scripts/release.mjs lock --release ci --plugins all --source . --out "$lock"
+          node scripts/install-skills.mjs dry-run --lock "$lock" --target "$target"
+          node scripts/install-skills.mjs apply --lock "$lock" --target "$target"
+          node scripts/install-skills.mjs apply --lock "$lock" --target "$target" | grep "0 to add, 0 to update, 0 to remove"
+          node scripts/install-skills.mjs check --lock "$lock" --target "$target"
+
+      - name: Install this commit's skills from PowerShell, then check
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $lock = Join-Path $env:RUNNER_TEMP 'lock pwsh.json'
+          $target = Join-Path $env:RUNNER_TEMP 'target from pwsh'
+          New-Item -ItemType Directory -Force $target | Out-Null
+          node scripts/release.mjs lock --release ci --plugins all --source . --out $lock
+          foreach ($mode in 'dry-run', 'apply', 'check') {
+            node scripts/install-skills.mjs $mode --lock $lock --target $target
+            if ($LASTEXITCODE) { throw "install-skills $mode failed" }
+          }

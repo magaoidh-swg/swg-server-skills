@@ -11,7 +11,8 @@ Follow the [correction route](CONTRIBUTING.md) when a skill is wrong, missing or
 
 - `plugins/core3/` covers SWGEmu Core3 (Pre-CU). `plugins/swg-source/` covers SWG-Source (NGE).
   `plugins/swg-client/` covers driving a game client from an agent and verifying work with
-  evidence, for either engine.
+  evidence, for either engine. `plugins/swg-handoff/` covers triage, delegation, hand-backs and
+  resuming work, for any provider.
 - A skill is `plugins/<plugin>/skills/<skill>/SKILL.md`. Longer notes it links go in the same
   folder's `references/`, and scripts it runs in its own `scripts/`. Installers copy one skill
   folder at a time, so a skill links only to files inside its own folder, and to other skills by
@@ -25,7 +26,7 @@ Follow the [correction route](CONTRIBUTING.md) when a skill is wrong, missing or
 - Front matter: only `name` and `description` (the Agent Skills keys `license`,
   `compatibility`, `metadata` and `allowed-tools` are allowed too). `name` is lowercase with
   hyphens and equals the folder name. Skill names start with their plugin (`core3-`,
-  `swg-source-`, `swg-client-`).
+  `swg-source-`, `swg-client-`, `swg-handoff-`).
 - Give each skill an informative, unique name. Use a concise description (at most 1,024
   characters) that names the engine or shared scope, the action, matching task words and when
   a neighboring skill fits. Put essential routing in the README task index too.
@@ -63,9 +64,18 @@ Follow the [correction route](CONTRIBUTING.md) when a skill is wrong, missing or
 - A private deployment repository owns deployment details. Keep personal routing history out
   of public materials.
 
+## Versions
+
+- A pull request that changes any file of a plugin raises that plugin's version in both manifests
+  (PATCH for a correction, MINOR for a new skill, reference or script, MAJOR for a removal or
+  rename). `node scripts/release.mjs check-bump` enforces it against the last release.
+- Releases are cut by an authorized maintainer only, following [releasing](docs/releasing.md).
+  Never move or reuse a release tag. Never pin a consumer to a branch.
+
 ## Before publication
 
 Follow the [privacy preflight and review](CONTRIBUTING.md#privacy-preflight) before posting or
-pushing. Run `node scripts/validate.mjs` and `node --test scripts/*.test.mjs`. For changes to
+pushing. Run `node scripts/validate.mjs`, `node scripts/release.mjs check-bump` and
+`node --test scripts/*.test.mjs`. For changes to
 skill scripts, run `pwsh -File scripts/check-scripts.ps1`. CI also validates the Claude Code
 plugin manifests and runs skill discovery.

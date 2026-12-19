@@ -10,14 +10,17 @@ every server:
 | [`core3`](plugins/core3/) | [SWGEmu Core3](https://github.com/swgemu/Core3) (Pre-CU), C++ and Lua | Lua and engine pitfalls, where each gameplay rate and switch lives, the server console |
 | [`swg-source`](plugins/swg-source/) | [SWG-Source](https://github.com/SWG-Source) (NGE), C++ and Java | Server builds and troubleshooting, the console, script and data behavior, stock Win32 and patched x64 client compilation, x64 packaging and client runtime diagnosis |
 | [`swg-client`](plugins/swg-client/) | Either engine, with a game client on Windows | Driving a game client from an agent (start, chat, camera, screenshots, a clean logout confirmed by the server), what that can and cannot prove, and verifying deployed work with evidence on the issue. Carries PowerShell and Node scripts |
+| [`swg-handoff`](plugins/swg-handoff/) | Any SWG work, any provider or model | Triage, a self-contained brief for delegating, a hand-back report, review and resuming with no chat history. Grants no permission |
 
 Every fact names the file and line in the engine's public source that it comes from, or says how
 it was seen in game. The engine skills are prose and citations: no engine code is copied here.
 The `swg-client` skills also carry their own scripts, written for this repository (MIT).
 
 The skills use the open [Agent Skills](https://agentskills.io/specification) format, so any
-harness that reads `SKILL.md` can use them. Install the plugin of the engine you run, and
-`swg-client` if an agent should check work in game.
+harness that reads `SKILL.md` can use them. Install the plugin of the engine you run,
+`swg-client` if an agent should check work in game, and `swg-handoff` if agents delegate work to
+each other. Each plugin has its own version; each release publishes an inventory of every file's
+digest ([versions and releases](docs/releasing.md)).
 
 This repository was called `swg-server-skills` until December 2026. GitHub redirects the old
 address, but the marketplace is now named `swg-agent-skills`: where a settings file enables
@@ -41,8 +44,20 @@ the evidence. For corrections and new shared guidance, see [Contributing](CONTRI
 | Trace effective SWG-Source client settings, a missing or shadowed asset, a UI binding or a localized option label | [`swg-source-client-runtime`](plugins/swg-source/skills/swg-source-client-runtime/SKILL.md) |
 | Start a test character, send chat, capture the client or confirm logout on either engine | [`swg-client-drive`](plugins/swg-client/skills/swg-client-drive/SKILL.md) |
 | Choose verification evidence, check a deployed result through logs or a database read, or publish reviewed screenshots | [`swg-client-verify`](plugins/swg-client/skills/swg-client-verify/SKILL.md) |
+| Triage an issue, delegate it with a brief, hand back, review or resume development work | [`swg-handoff-triage`](plugins/swg-handoff/skills/swg-handoff-triage/SKILL.md) |
 
 ## Install
+
+### Pin a release in a repository (recommended)
+
+To give every worker in a repository, including a fresh worktree, the exact revision you chose,
+pin a release in a lock and install the selected skills into the checkout with
+[`scripts/install-skills.mjs`](scripts/install-skills.mjs), which verifies the commit and the
+release inventory before it writes. The guide, per provider and per consuming repository, is
+[adopting](docs/adopting.md), with an [example consumer](examples/consumer/README.md).
+
+The plugin commands below install the latest marketplace version into a harness instead; they do
+not prove which revision a worker reads.
 
 ### Claude Code
 
@@ -135,6 +150,10 @@ plugins/<plugin>/
   skills/<skill>/SKILL.md            one skill; detail in skills/<skill>/references/,
                                      its own scripts in skills/<skill>/scripts/
 scripts/validate.mjs                 the checks CI runs: skills, manifests, links, privacy
+scripts/release.mjs                  version-bump check, release inventory, release dry run, verify
+scripts/install-skills.mjs           installs pinned skills into a checkout (dry-run, apply, check)
+docs/                                releasing and adopting guides
+examples/                            an example consumer repository and a workspace root
 scripts/check-scripts.ps1            the PowerShell parser, PSScriptAnalyzer and node --check
                                      over the skills' scripts
 ```

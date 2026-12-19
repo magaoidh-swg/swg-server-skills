@@ -20,6 +20,11 @@
       "name": "swg-client",
       "source": "./plugins/swg-client",
       "description": "Drive an SWG game client from a coding agent on Windows and verify deployed server work with evidence on the issue: PowerShell scripts, limits of the method, read-only logs, image redaction."
+    },
+    {
+      "name": "swg-handoff",
+      "source": "./plugins/swg-handoff",
+      "description": "Use to triage SWG work, delegate it with a self-contained brief, and hand back or resume it with evidence: templates and examples for any provider."
     }
   ]
 }

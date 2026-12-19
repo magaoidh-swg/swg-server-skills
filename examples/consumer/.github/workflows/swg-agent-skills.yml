@@ -1,0 +1,73 @@
+# Example for a consuming repository: copy to .github/workflows/ there.
+# Pull requests: regenerate the pinned skills and check them.
+# Schedule or manual run: if a newer release exists, propose ONE pull request that moves the lock.
+name: swg-agent-skills
+
+on:
+  pull_request:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LOCK: swg-agent-skills.lock.json
+  SKILLS_REPO: magaoidh-swg/swg-agent-skills
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install the pinned skills (verifies the commit and inventory digest)
+        run: node tools/install-skills.mjs apply --lock "$LOCK"
+      - name: Check for drift
+        run: node tools/install-skills.mjs check --lock "$LOCK"
+
+  propose-update:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Propose the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh release view -R "$SKILLS_REPO" --json tagName -q .tagName)
+          current=$(node -p "require('./$LOCK').release")
+          if [ "$tag" = "$current" ]; then echo "already at $tag"; exit 0; fi
+          branch="swg-agent-skills/$tag"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then echo "$branch is already proposed"; exit 0; fi
+
+          gh release download "$tag" -R "$SKILLS_REPO" -p inventory.json -D "$RUNNER_TEMP"
+          node tools/install-skills.mjs update-lock --lock "$LOCK" --inventory "$RUNNER_TEMP/inventory.json"
+          commit=$(node -p "require('./$LOCK').commit")
+          tagged=$(git ls-remote "https://github.com/$SKILLS_REPO.git" "refs/tags/$tag^{}" "refs/tags/$tag" | awk 'NR==1{print $1}')
+          if [ "$tagged" != "$commit" ]; then echo "tag $tag does not name the inventory's commit"; exit 1; fi
+
+          curl -fsSL "https://raw.githubusercontent.com/$SKILLS_REPO/$commit/scripts/install-skills.mjs" -o tools/install-skills.mjs
+          mkdir "$RUNNER_TEMP/probe"
+          node tools/install-skills.mjs apply --lock "$LOCK" --target "$RUNNER_TEMP/probe"
+          node tools/install-skills.mjs check --lock "$LOCK" --target "$RUNNER_TEMP/probe"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add "$LOCK" tools/install-skills.mjs
+          git commit -m "Update SWG agent skills to $tag"
+          git push origin "$branch"
+          gh pr create --head "$branch" --title "Update SWG agent skills to $tag" \
+            --body "Moves $LOCK to $tag ($commit). Release notes: https://github.com/$SKILLS_REPO/releases/tag/$tag. After merging, refresh each prepared checkout with apply and check, and start new sessions. To roll back, revert this pull request and refresh."
