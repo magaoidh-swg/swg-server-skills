@@ -1,0 +1,8 @@
+{
+  "format": "swg-agent-skills-lock/1",
+  "source": "https://github.com/magaoidh-swg/swg-agent-skills.git",
+  "release": "v0.0.0",
+  "commit": "0000000000000000000000000000000000000000",
+  "inventory_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "plugins": ["swg-handoff"]
+}
