@@ -4,6 +4,9 @@ This repository holds agent skills about the SWG private-server engines, and abo
 client and checking work in game, for any server. It is public and MIT licensed. It holds prose, citations and the
 skills' own scripts, not engine code.
 
+Use the [task index](README.md#find-a-skill-by-task) to find a skill and its evidence.
+Follow the [correction route](CONTRIBUTING.md) when a skill is wrong, missing or stale.
+
 ## Layout
 
 - `plugins/core3/` covers SWGEmu Core3 (Pre-CU). `plugins/swg-source/` covers SWG-Source (NGE).
@@ -23,9 +26,10 @@ skills' own scripts, not engine code.
   `compatibility`, `metadata` and `allowed-tools` are allowed too). `name` is lowercase with
   hyphens and equals the folder name. Skill names start with their plugin (`core3-`,
   `swg-source-`, `swg-client-`).
-- `description` says what the skill covers and when to use it ("Use when ..."), precisely enough
-  that an agent loads it for the right task and not for others. 1,024 characters at most.
-- Keep `SKILL.md` under 500 lines; move detail into `references/`.
+- Give each skill an informative, unique name. Use a concise description (at most 1,024
+  characters) that names the engine or shared scope, the action, matching task words and when
+  a neighboring skill fits. Put essential routing in the README task index too.
+- Keep `SKILL.md` under 200 lines. Move detail into its `references/`.
 
 ## Writing a fact
 
@@ -37,7 +41,8 @@ skills' own scripts, not engine code.
   [swgemu/engine3](https://github.com/swgemu/engine3).
 - A fact seen in game says so, and how. What was not confirmed in a file or in game is marked
   *unverified*.
-- Say what the fact means for someone changing a server: the trap, and what to do instead.
+- Cite the revision when verifying a source claim. Explain the portable consequence here and
+  put product-specific consequences and commands in the product's own repository.
 
 ## Writing a script
 
@@ -50,16 +55,17 @@ skills' own scripts, not engine code.
   refuse when the input would land somewhere else.
 - Say in the skill which Windows, PowerShell or Node versions the scripts were used on.
 
-## What does not belong here
+## Where knowledge belongs
 
-- Anything about one server or team: host names, addresses, machine paths, deployment layout,
-  accounts, players, characters, a team's issue numbers or branching rules.
-- Features of a fork. If a fact needs a fork's code, it belongs in that fork's own docs.
-- Engine code beyond a short quoted line.
+- This public codex owns portable facts, procedures and evidence. Quote engine code sparingly
+  and link to the public source.
+- The product's own repository owns product differences, commands, tests and local consequences.
+- A private deployment repository owns deployment details. Keep personal routing history out
+  of public materials.
 
-## Before a pull request
+## Before publication
 
-Run `node scripts/validate.mjs`. It checks front matter, manifests, links, and that no address,
-private host name, share, machine path or key slipped in, in prose and in scripts. If you changed
-a script, run `pwsh -File scripts/check-scripts.ps1` (the PowerShell parser, PSScriptAnalyzer,
-`node --check`). CI also runs both, `claude plugin validate` and `npx skills add . --list`.
+Follow the [privacy preflight and review](CONTRIBUTING.md#privacy-preflight) before posting or
+pushing. Run `node scripts/validate.mjs` and `node --test scripts/*.test.mjs`. For changes to
+skill scripts, run `pwsh -File scripts/check-scripts.ps1`. CI also validates the Claude Code
+plugin manifests and runs skill discovery.

@@ -23,6 +23,21 @@ This repository was called `swg-server-skills` until December 2026. GitHub redir
 address, but the marketplace is now named `swg-agent-skills`: where a settings file enables
 `core3@swg-server-skills`, change both the marketplace's name and the name after the `@`.
 
+## Find a skill by task
+
+Open the skill for the procedure, then follow its source citation or its linked reference for
+the evidence. For corrections and new shared guidance, see [Contributing](CONTRIBUTING.md).
+
+| Task | Skill |
+|---|---|
+| Write or debug Core3 screenplays, conversations, Lua bindings or login hooks | [`core3-lua`](plugins/core3/skills/core3-lua/SKILL.md) |
+| Build, start or troubleshoot a Core3 test server, run console commands or find logs | [`core3-server`](plugins/core3/skills/core3-server/SKILL.md) |
+| Change Core3 rates, loot or gameplay switches | [`core3-tuning`](plugins/core3/skills/core3-tuning/SKILL.md) |
+| Trace SWG-Source server behavior, Java triggers, datatables, objvars or zones | [`swg-source-server`](plugins/swg-source/skills/swg-source-server/SKILL.md) |
+| Compile or package the SWG-Source 64-bit client or mount its patch archive | [`swg-source-client-build`](plugins/swg-source/skills/swg-source-client-build/SKILL.md) |
+| Start a test character, send chat, capture the client or confirm logout on either engine | [`swg-client-drive`](plugins/swg-client/skills/swg-client-drive/SKILL.md) |
+| Choose verification evidence, read logs or attach reviewed screenshots on either engine | [`swg-client-verify`](plugins/swg-client/skills/swg-client-verify/SKILL.md) |
+
 ## Install
 
 ### Claude Code
@@ -121,19 +136,14 @@ scripts/check-scripts.ps1            the PowerShell parser, PSScriptAnalyzer and
 
 ## Contributing
 
-Facts that hold for **any** Core3 or SWG-Source server are welcome. Read [AGENTS.md](AGENTS.md)
-first: it is the house style for skills, and agents read it too. In short:
+- This public codex owns portable facts, procedures and evidence. Keep each skill, its references
+  and its scripts together.
+- The product's own repository owns its commands, tests, local differences and consequences.
+- A private deployment repository owns deployment details. Keep personal routing history out
+  of public materials.
 
-1. Each fact cites the engine's public source with a file and line (and the function, since
-   lines move), or says it was seen in game and how. What you read somewhere and did not
-   confirm is marked *unverified*.
-2. Nothing about one server: no host names, addresses, paths on a machine, account, player or
-   character names, or a team's own workflow. In scripts, every such value is a setting.
-3. No engine code beyond a short quoted line. Core3 is AGPL-3.0 and SWG-Source has its own terms;
-   this repository is MIT and holds prose, citations and its own scripts.
-4. Run `node scripts/validate.mjs`, and `pwsh -File scripts/check-scripts.ps1` if you changed a
-   script, before you open a pull request. CI runs both, the Claude Code plugin validator, and
-   `npx skills add . --list`.
+See the [correction route](CONTRIBUTING.md) for a worked example, the issue and PR templates,
+and local privacy preflight. [AGENTS.md](AGENTS.md) describes the rules for writing a skill.
 
 ## Licence
 
