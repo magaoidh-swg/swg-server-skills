@@ -1,6 +1,6 @@
 ---
 name: swg-client-drive
-description: Drive a Star Wars Galaxies game client on Windows from a coding agent, without a computer-use model - bring the window to the front, send ordinary keyboard and mouse events, capture the window to an image and read it; start the client and wait for the SERVER's record that the test character is in the world, type chat and slash commands, move the camera, take cropped and blurred screenshots, and log out cleanly with the server's logout record. Includes PowerShell scripts with a settings file, and what this method is and is not accurate enough for (combat, movement and timing are not). Use when an agent must check something in game on an SWG-Source (NGE) or SWGEmu Core3 (Pre-CU) server, take in-game evidence, or make sure a test character is not left in the world before a server restart.
+description: Drive a Star Wars Galaxies game client on Windows from a coding agent, without a computer-use model - bring the window to the front, send ordinary keyboard and mouse events, capture the window to an image and read it; start the client and wait for the SERVER's record that the test character is in the world, type chat and slash commands, move the camera, take cropped and blurred screenshots, and log out cleanly with evidence from a configured game-side record. Includes PowerShell scripts with a settings file, and what this method is and is not accurate enough for (combat, movement and timing are not). Use when an agent must check something in game on an SWG-Source (NGE) or SWGEmu Core3 (Pre-CU) server, take in-game evidence, or check what a logout record proves before a server restart.
 ---
 
 # Driving a game client from an agent
@@ -22,7 +22,9 @@ you close anything on this method.
   character, and never the server owner's. Nothing a script does may act on someone else.
 - **One agent drives the client at a time.** `swg-start.ps1` refuses when a client already
   runs; do not use `-Restart` to take it from another agent. Run `swg-status.ps1` first.
-- **Always log out cleanly** with `swg-logout.ps1`, which waits for the server's logout record.
+- **Always log out cleanly** with `swg-logout.ps1`, which waits for the configured record.
+  For a restart check, use independent game-side evidence of current presence. The stock
+  SWG-Source disconnect line can arrive during deferred logout.
   Never just kill a client that is in the world, and never leave it idle there: a dropped
   client can leave the character in the world on the server, which then blocks a restart that
   waits for nobody to be online, or counts a ghost as a player.
@@ -67,7 +69,7 @@ PowerShell 7.6, against a 64-bit SWG 2.0 (NGE) client on an SWG-Source server. T
 `user32.dll`; nothing is installed. The Core3 settings are from the Core3 source, not from a run.
 On 2026-12-17 the scripts as published here were run against a live SWG-Source server and its
 client: status, start to the server's login record, camera, a chat line, a clean logout
-confirmed by the server's record, and `server-logs.ps1` and `web-shot.mjs` against that host.
+observed through the configured game-side record, and `server-logs.ps1` and `web-shot.mjs` against that host.
 
 ## Commands
 
@@ -83,7 +85,7 @@ swg-camera.ps1 -Zoom -12             # wheel notches; negative zooms out
 swg-camera.ps1 -Dx 325               # turn (measure how many pixels make 90 degrees on your client)
 swg-say.ps1 "Hello there"            # say a line, or a slash command: swg-say.ps1 "/tell SomeNpc hi"
 swg-input.ps1 -Keys "{ESC}"          # named keys; -Click "x,y" [-Double|-Right]; -Vk 0x12 (Alt)
-swg-logout.ps1                       # /logout, hands off, wait for the server's logout record, close
+swg-logout.ps1                       # /logout, hands off, wait for the configured record, close
 ```
 
 Look at every screenshot you take (open the PNG): the scripts report what the server recorded,
@@ -96,8 +98,13 @@ mouse move cancels `/logout`.
 
 Exit codes: `swg-start.ps1` 0 in the world, 1 precondition, 2 the client exited (the crash
 report's first lines are printed), 3 timed out with no login record, 4 no record configured.
-`swg-logout.ps1` 0 logged out and closed, 3 no logout record in time (the client is left
-running: look at the shot, run it again).
+For `swg-logout.ps1`, 0 can mean that the configured record matched, that an earlier record
+already indicated logout, or that no client was running and the record gave no `in-world`
+state. That last branch also accepts `unknown`. Code 1 covers a failed precondition, 3 means
+the expected record was not confirmed, and 4 means no record was configured. If a running
+client times out waiting for the record, the script leaves it running. See the
+[SWG-Source evidence rules](references/swg-source-login-record.md#choosing-logout-evidence)
+before drawing a conclusion from any exit code.
 
 ## The first time with your client
 

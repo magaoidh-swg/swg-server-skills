@@ -8,7 +8,7 @@ one with three natives, with no deed, placement window or player online:
 ```java
 obj_id h = createObject("object/installation/mining_ore/mining_ore_harvester_style_1.iff", loc);
 setOwner(h, ownerId);   // the character who owns it
-persistObject(h);       // saved at the next save
+persistObject(h);       // requests persistence
 ```
 
 It works from a console handler too (`createObject` is a native, not `create.object`, so it needs
@@ -32,6 +32,9 @@ an offline test character, was in all four tables within two minutes (`objects` 
 on that planet's pid made a second one.
 
 **What it means.**
+
+A native return is earlier than the database commit. See [object persistence](object-persistence.md)
+for the stages and a read-back plan.
 
 - To test a rule about players' structures (keeping clear of them, counting them), make one this
   way on a test server. The ways a player builds one (deed, lots, the placement window, a

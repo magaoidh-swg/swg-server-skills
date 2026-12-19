@@ -33,7 +33,8 @@ the evidence. For corrections and new shared guidance, see [Contributing](CONTRI
 | Write or debug Core3 screenplays, conversations, Lua bindings or login hooks | [`core3-lua`](plugins/core3/skills/core3-lua/SKILL.md) |
 | Build, start or troubleshoot a Core3 test server, run console commands or find logs | [`core3-server`](plugins/core3/skills/core3-server/SKILL.md) |
 | Change Core3 rates, loot or gameplay switches | [`core3-tuning`](plugins/core3/skills/core3-tuning/SKILL.md) |
-| Trace SWG-Source server behavior, Java triggers, datatables, objvars or zones | [`swg-source-server`](plugins/swg-source/skills/swg-source-server/SKILL.md) |
+| Trace SWG-Source server behavior, Java triggers, message delivery, object persistence, datatables, objvars or zones | [`swg-source-server`](plugins/swg-source/skills/swg-source-server/SKILL.md) |
+| Choose authored, saved or live data for an SWG-Source integration and verify asynchronous mutations | [`swg-source-integration`](plugins/swg-source/skills/swg-source-integration/SKILL.md) |
 | Compile or package the SWG-Source 64-bit client or mount its patch archive | [`swg-source-client-build`](plugins/swg-source/skills/swg-source-client-build/SKILL.md) |
 | Start a test character, send chat, capture the client or confirm logout on either engine | [`swg-client-drive`](plugins/swg-client/skills/swg-client-drive/SKILL.md) |
 | Choose verification evidence, read logs or attach reviewed screenshots on either engine | [`swg-client-verify`](plugins/swg-client/skills/swg-client-verify/SKILL.md) |
@@ -106,7 +107,8 @@ as little as possible there. Decide these before you let an agent use it:
 - **What the character does is real.** A line said in chat is seen by players nearby; a GM or
   admin command changes the game. The skills tell the agent to use none unless the task asks.
 - **One agent at a time, and always log out.** A test character left in the world counts as
-  online and can hold up a restart. The logout script waits for the server's own record.
+  online and can hold up a restart. Check what the configured logout record proves, and verify
+  cluster-wide presence separately before a restart.
 - **Pictures leave the machine only after a look.** Publishing to a public repository needs an
   explicit `-Reviewed`, after crop and blur. The settings files stay outside any repository.
 
